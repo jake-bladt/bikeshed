@@ -1,11 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Media;
 using System.Reflection;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace pele
 {
@@ -31,55 +29,20 @@ namespace pele
             Console.WriteLine($"Change in {e.Name}.");
 
             var di = new DirectoryInfo(TargetPath);
-            var files = di.GetFiles("*.jpg");
-            var totalFileCount = files.Length;
-            Console.WriteLine($"{totalFileCount} files.");
+            var fileNames = di.GetFiles("*.jpg").Select(f => f.Name).ToList();
+            Console.WriteLine($"{fileNames.Count} files.");
 
-            var startsWithRank = @"^\d+";
-            var allFileList = files.ToList();
-            var rankedFiles = allFileList.Where(f => Regex.IsMatch(f.Name, startsWithRank));
-
-            var arr = rankedFiles.ToArray();
-            var rankedFileCount = arr.Length;
+            var rankedFileCount = fileNames.Count(ElectionValidator.IsRanked);
             if (rankedFileCount > 0)
             {
                 Console.WriteLine($"{rankedFileCount} ranked files.");
-                var expectedRanks = new List<int>();
-                for(int i = 0; i < rankedFileCount; i++)
+
+                var errList = ElectionValidator.Validate(fileNames);
+                if (errList.Count > 0)
                 {
-                    expectedRanks.Add(totalFileCount - i);
+                    PlayChime();
+                    errList.ForEach(err => Console.WriteLine(err));
                 }
-
-                var errList = new List<string>();
-                rankedFiles.ToList().ForEach(f =>
-                {
-                    var r = Regex.Match(f.Name, startsWithRank).Value;
-                    var rank = int.Parse(r);
-                    if(expectedRanks.Contains(rank))
-                    {
-                        expectedRanks.Remove(rank);
-                    }
-                    else
-                    {
-                        var minExpectedRank = totalFileCount - rankedFileCount;
-                        if (rank >= minExpectedRank && rank <= totalFileCount)
-                        {
-                            errList.Add($"Duplicate rank {rank}.");
-                        } 
-                        else
-                        {
-                            errList.Add($"Unexpected rank {rank}.");
-                        }
-                    }
-
-                    if(errList.ToArray().Length > 0)
-                    {
-                        PlayChime();
-                        errList.ForEach(e => Console.WriteLine(e));
-                    }
-
-                });
-
             }
             Console.WriteLine();
         }
