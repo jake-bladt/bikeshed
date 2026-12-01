@@ -5,6 +5,8 @@ VisualStudioVersion = 16.0.29418.71
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pele", "pele\pele.csproj", "{2ED830C8-775E-4115-AC4A-D6EB7D4C3D83}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pele.Tests", "pele.Tests\pele.Tests.csproj", "{06BA0968-63C1-4A2B-9BA0-CC3B6157F24A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{2ED830C8-775E-4115-AC4A-D6EB7D4C3D83}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2ED830C8-775E-4115-AC4A-D6EB7D4C3D83}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2ED830C8-775E-4115-AC4A-D6EB7D4C3D83}.Release|Any CPU.Build.0 = Release|Any CPU
+		{06BA0968-63C1-4A2B-9BA0-CC3B6157F24A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06BA0968-63C1-4A2B-9BA0-CC3B6157F24A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06BA0968-63C1-4A2B-9BA0-CC3B6157F24A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06BA0968-63C1-4A2B-9BA0-CC3B6157F24A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
