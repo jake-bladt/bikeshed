@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Media;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -20,6 +21,15 @@ namespace pele
 
         public static void PlayChime()
         {
+            // SoundPlayer only works on Windows. Elsewhere its constructor throws
+            // PlatformNotSupportedException, which aborted the scan before the
+            // errors were printed and stopped the watcher. Fall back to a beep.
+            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                Console.Beep();
+                return;
+            }
+
             var player = new SoundPlayer();
 
             player.SoundLocation = ChimeLocation;
